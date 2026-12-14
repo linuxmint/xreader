@@ -347,10 +347,10 @@ job_finished_callback (EvJobAnnots          *job,
 			label = ev_annotation_markup_get_label (EV_ANNOTATION_MARKUP (annot));
 			modified = ev_annotation_get_modified (annot);
 			if (modified) {
-				markup = g_strdup_printf ("<span weight=\"bold\">%s</span>\n%s",
-							  label, modified);
+				markup = g_markup_printf_escaped ("<span weight=\"bold\">%s</span>\n%s",
+								  label, modified);
 			} else {
-				markup = g_strdup_printf ("<span weight=\"bold\">%s</span>", label);
+				markup = g_markup_printf_escaped ("<span weight=\"bold\">%s</span>", label);
 			}
 
 			if (EV_IS_ANNOTATION_TEXT (annot)) {
