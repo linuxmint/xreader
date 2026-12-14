@@ -1,4 +1,4 @@
-project('xreader', 'c', 'cpp', version : '4.6.13')
+project('xreader', 'c', 'cpp', version : '4.8.0')
 
 gnome = import('gnome')
 i18n = import('i18n')

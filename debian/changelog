@@ -1,3 +1,37 @@
+xreader (4.8.0) adrien; urgency=medium
+
+  [ Germán Poo-Caamaño ]
+  * comics: Do not trust the size of archive entries
+  * dvi: Fix buffer overflow reading the TFM font family
+  * dvi: Check fread() results in mdvi-lib
+  * dvi: Fix out-of-bounds write in mdvi read_string()
+  * dvi: Reject invalid VF packet lengths
+  * dvi: Validate the tables of TFM and OFM font files
+  * dvi: Reject VF fonts without characters
+  * dvi: Fix stack overflow on a truncated PK preamble
+  * dvi: Detect short reads in the DVI reader
+  * dvi: Fix out-of-bounds read parsing DVI color specials
+  * dvi: Fix an endless font search
+  * dvi: Validate packed glyphs of PK fonts
+  * ev-application: Escape field codes in the arguments passed to ev_spawn
+  * ev-sidebar-annotations: Escape annotation text shown in the sidebar
+
+  [ Clement Lefebvre ]
+  * synctex: Reject negative tags and lines
+  * synctex: Do not read out of bounds in forward search
+  * comics: Stop reading image headers after 256 kB
+
+  [ janek37 ]
+  * thumbnailer: Initialize locale to fix comics with non-ASCII filenames
+
+  [ Jonas Danielsson ]
+  * djvu: Implement the text interface
+
+  [ Manu Cornet ]
+  * comics: Speed up opening comic book archives
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 15:27:55 +0000
+
 xreader (4.6.13) adrien; urgency=medium
 
   * l10n: Update translations
