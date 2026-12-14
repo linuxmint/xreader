@@ -3446,7 +3446,8 @@ synctex_status_t synctex_display_query(synctex_scanner_t scanner,const char * na
 	max_line = line < INT_MAX-scanner->number_of_lists ? line+scanner->number_of_lists:INT_MAX;
 	while(line<max_line) {
 		/*  This loop will only be performed once for advanced viewers */
-		friend_index = (tag+line)%(scanner->number_of_lists);
+		/*  The tag comes from the file and the line from the editor: either may be negative */
+		friend_index = (int)(((unsigned int)tag+(unsigned int)line)%(unsigned int)(scanner->number_of_lists));
 		if ((node = (scanner->lists_of_friends)[friend_index])) {
 			do {
 				if ((synctex_node_type(node)>=synctex_node_type_boundary)
