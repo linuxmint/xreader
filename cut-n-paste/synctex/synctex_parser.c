@@ -1990,8 +1990,11 @@ scan_vbox:
 			if ((child = _synctex_new_vbox(scanner)) && (info = SYNCTEX_INFO(child))) {
 #               define SYNCTEX_DECODE_FAILED(WHAT) \
 					(_synctex_decode_int(scanner,&(info[WHAT].INT))<SYNCTEX_STATUS_OK)
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+/*  Tag and line values index lists_of_friends: a negative value gives a negative index. */
+#               define SYNCTEX_DECODE_FAILED_NONNEG(WHAT) \
+					(SYNCTEX_DECODE_FAILED(WHAT) || info[WHAT].INT<0)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2012,8 +2015,8 @@ scan_vbox:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_BEGIN_HBOX) {
 scan_hbox:
 			if ((child = _synctex_new_hbox(scanner)) && (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2091,7 +2094,7 @@ scan_xobv:
 			++SYNCTEX_CUR;
 			if (NULL != parent && parent->class->type == synctex_node_type_vbox) {
 				#define SYNCTEX_UPDATE_BOX_FRIEND(NODE)\
-				friend_index = ((SYNCTEX_INFO(NODE))[SYNCTEX_TAG_IDX].INT+(SYNCTEX_INFO(NODE))[SYNCTEX_LINE_IDX].INT)%(scanner->number_of_lists);\
+				friend_index = (int)(((unsigned int)(SYNCTEX_INFO(NODE))[SYNCTEX_TAG_IDX].INT+(unsigned int)(SYNCTEX_INFO(NODE))[SYNCTEX_LINE_IDX].INT)%(unsigned int)(scanner->number_of_lists));\
 				SYNCTEX_SET_FRIEND(NODE,(scanner->lists_of_friends)[friend_index]);\
 				(scanner->lists_of_friends)[friend_index] = NODE;
 				if (NULL == SYNCTEX_CHILD(parent)) {
@@ -2166,8 +2169,8 @@ scan_xobh:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_VOID_VBOX) {
 			if (NULL != (child = _synctex_new_void_vbox(scanner))
 					&& NULL != (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2179,7 +2182,7 @@ scan_xobh:
 				}
 				SYNCTEX_SET_CHILD(parent,child);
 				#define SYNCTEX_UPDATE_FRIEND(NODE)\
-				friend_index = (info[SYNCTEX_TAG_IDX].INT+info[SYNCTEX_LINE_IDX].INT)%(scanner->number_of_lists);\
+				friend_index = (int)(((unsigned int)info[SYNCTEX_TAG_IDX].INT+(unsigned int)info[SYNCTEX_LINE_IDX].INT)%(unsigned int)(scanner->number_of_lists));\
 				SYNCTEX_SET_FRIEND(NODE,(scanner->lists_of_friends)[friend_index]);\
 				(scanner->lists_of_friends)[friend_index] = NODE;
 				SYNCTEX_UPDATE_FRIEND(child);
@@ -2194,8 +2197,8 @@ scan_xobh:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_VOID_HBOX) {
 			if (NULL != (child = _synctex_new_void_hbox(scanner))
 					&& NULL != (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2220,8 +2223,8 @@ scan_xobh:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_KERN) {
 			if (NULL != (child = _synctex_new_kern(scanner))
 					&& NULL != (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2244,8 +2247,8 @@ scan_xobh:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_GLUE) {
 			if (NULL != (child = _synctex_new_glue(scanner))
 					&& NULL != (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| _synctex_next_line(scanner)<SYNCTEX_STATUS_OK) {
@@ -2266,8 +2269,8 @@ scan_xobh:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_MATH) {
 			if (NULL != (child = _synctex_new_math(scanner))
 					&& NULL != (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| _synctex_next_line(scanner)<SYNCTEX_STATUS_OK) {
@@ -2288,8 +2291,8 @@ scan_xobh:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_BOUNDARY) {
 			if (NULL != (child = _synctex_new_boundary(scanner))
 					&& NULL != (info = SYNCTEX_INFO(child))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| _synctex_next_line(scanner)<SYNCTEX_STATUS_OK) {
@@ -2345,8 +2348,8 @@ sibling_loop:
 		if (*SYNCTEX_CUR == SYNCTEX_CHAR_BEGIN_VBOX) {
 			if (NULL != (sibling = _synctex_new_vbox(scanner))
 					&& NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2369,8 +2372,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_BEGIN_HBOX) {
 			if (NULL != (sibling = _synctex_new_hbox(scanner)) &&
 					NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2400,8 +2403,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_VOID_VBOX) {
 			if (NULL != (sibling = _synctex_new_void_vbox(scanner)) &&
 					NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2425,8 +2428,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_VOID_HBOX) {
 			if (NULL != (sibling = _synctex_new_void_hbox(scanner)) &&
 					NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2452,8 +2455,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_KERN) {
 			if (NULL != (sibling = _synctex_new_kern(scanner))
 					&& NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_WIDTH_IDX)
@@ -2477,8 +2480,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_GLUE) {
 			if (NULL != (sibling = _synctex_new_glue(scanner))
 					&& NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| _synctex_next_line(scanner)<SYNCTEX_STATUS_OK) {
@@ -2500,8 +2503,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_MATH) {
 			if (NULL != (sibling = _synctex_new_math(scanner))
 					&& NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| _synctex_next_line(scanner)<SYNCTEX_STATUS_OK) {
@@ -2523,8 +2526,8 @@ sibling_loop:
 		} else if (*SYNCTEX_CUR == SYNCTEX_CHAR_BOUNDARY) {
 			if (NULL != (sibling = _synctex_new_boundary(scanner))
 					&& NULL != (info = SYNCTEX_INFO(sibling))) {
-				if (SYNCTEX_DECODE_FAILED(SYNCTEX_TAG_IDX)
-						|| SYNCTEX_DECODE_FAILED(SYNCTEX_LINE_IDX)
+				if (SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_TAG_IDX)
+						|| SYNCTEX_DECODE_FAILED_NONNEG(SYNCTEX_LINE_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_HORIZ_IDX)
 						|| SYNCTEX_DECODE_FAILED(SYNCTEX_VERT_IDX)
 						|| _synctex_next_line(scanner)<SYNCTEX_STATUS_OK) {
