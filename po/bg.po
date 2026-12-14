@@ -18,15 +18,15 @@ msgstr ""
 "Project-Id-Version: MATE Desktop Environment\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-04 11:03+0100\n"
-"PO-Revision-Date: 2025-11-21 17:46+0000\n"
-"Last-Translator: Peyu Yovev <Unknown>\n"
+"PO-Revision-Date: 2026-11-25 10:38+0000\n"
+"Last-Translator: Salif Mehmed <mail@salif.eu>\n"
 "Language-Team: Bulgarian (http://www.transifex.com/mate/MATE/language/bg/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Launchpad-Export-Date: 2026-11-24 11:58+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:47+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 "Language: bg\n"
 
 #: ../backend/comics/comics-document.c:197
@@ -777,7 +777,7 @@ msgstr "Отворен"
 #: ../shell/ev-annotation-properties-dialog.c:245
 #: ../shell/ev-preferences-dialog.c:141
 msgid "Close"
-msgstr "Затворен"
+msgstr "Затваряне"
 
 #: ../shell/ev-annotations-toolbar.c:120
 msgid "Add text annotation"
@@ -928,7 +928,7 @@ msgstr "Страница %d"
 
 #: ../shell/ev-sidebar-annotations.c:509
 msgid "Annotations"
-msgstr "Анотации:"
+msgstr "Анотации"
 
 #: ../shell/ev-sidebar-attachments.c:693
 msgid "Attachments"
@@ -1288,11 +1288,11 @@ msgstr "_Свойства"
 
 #: ../shell/ev-window.c:5994
 msgid "_Close All Windows"
-msgstr "_Затвори всички прозорци"
+msgstr "_Затворяне на всички прозорци"
 
 #: ../shell/ev-window.c:5998
 msgid "_Close"
-msgstr "_Затвори"
+msgstr "_Затваряне"
 
 #. Edit menu
 #: ../shell/ev-window.c:6004
@@ -1492,7 +1492,7 @@ msgstr "Отваряне на документа като презентация
 
 #: ../shell/ev-window.c:6280
 msgid "_Inverted Colors"
-msgstr "_Обратни цветове"
+msgstr "_Обърнати цветове"
 
 #: ../shell/ev-window.c:6282
 msgid "Show page contents with the colors inverted"

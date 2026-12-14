@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: MATE Desktop Environment\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-04 11:03+0100\n"
-"PO-Revision-Date: 2025-11-21 21:38+0000\n"
+"PO-Revision-Date: 2026-12-04 10:59+0000\n"
 "Last-Translator: Quentin PAGÈS <Unknown>\n"
 "Language-Team: Occitan (post 1500) "
 "(http://www.transifex.com/mate/MATE/language/oc/)\n"
@@ -18,8 +18,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Launchpad-Export-Date: 2026-11-24 11:58+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:47+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 "Language: oc\n"
 
 #: ../backend/comics/comics-document.c:197
@@ -376,7 +376,7 @@ msgstr "Suprimir lo fichièr temporari"
 
 #: ../previewer/ev-previewer.c:35
 msgid "Print settings file"
-msgstr "Imprimir lo fichièr de paramètres"
+msgstr "Fichièr de paramètres d'impression"
 
 #: ../previewer/ev-previewer.c:104 ../previewer/ev-previewer.c:135
 msgid "Print Preview"
@@ -664,7 +664,7 @@ msgstr "Recèrca l'ocurréncia precedenta de la cadena"
 
 #: ../shell/eggfindbar.c:344 ../shell/ev-window.c:6016
 msgid "Find Ne_xt"
-msgstr "Recercar lo seguent"
+msgstr "Recercar lo _seguent"
 
 #: ../shell/eggfindbar.c:348
 msgid "Find next occurrence of the search string"
@@ -741,7 +741,7 @@ msgstr "Soslinhar"
 
 #: ../shell/ev-annotation-properties-dialog.c:135
 msgid "Squiggly"
-msgstr "Desformat"
+msgstr "Ondulat"
 
 #: ../shell/ev-annotation-properties-dialog.c:158
 msgid "Annotation Properties"
@@ -1062,7 +1062,7 @@ msgstr "Enregistrament de l'imatge cap a %s"
 #: ../shell/ev-window.c:2876 ../shell/ev-window.c:2976
 #, c-format
 msgid "The file could not be saved as “%s”."
-msgstr "Lo fichièr pòt pas èsser enregistrat jos « %s »."
+msgstr "Lo fichièr a pas pogut pas èsser enregistrat jos « %s »."
 
 #: ../shell/ev-window.c:2907
 #, c-format
@@ -1198,8 +1198,9 @@ msgid ""
 "Street, Fifth Floor, Boston, MA 02110-1301  USA\n"
 msgstr ""
 "Vos cal aver recebut una còpia de la Licéncia Publica Generala GNU al meteis "
-"temps que Pluma ; s'es pas lo cas, escrivètz a laFree Software Foundation, "
-"Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301  USA\n"
+"temps que Xreader ; s'es pas lo cas, escrivètz a la Free Software "
+"Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301  "
+"USA\n"
 
 #: ../shell/ev-window.c:5009
 msgid "Xreader"
@@ -1324,7 +1325,7 @@ msgstr "Pivotar cap a _dreita"
 
 #: ../shell/ev-window.c:6032
 msgid "Save Current Settings as _Default"
-msgstr "Se remembrar dels reglatges _actuals"
+msgstr "Enregistrar los reglatges actuals coma per _defaut"
 
 #. View menu
 #: ../shell/ev-window.c:6043
@@ -1404,11 +1405,11 @@ msgstr "_A prepaus"
 #. Toolbar-only
 #: ../shell/ev-window.c:6113
 msgid "Leave Fullscreen"
-msgstr "Quitar lo mòde ecran complet"
+msgstr "Quitar lo mòde ecran complèt"
 
 #: ../shell/ev-window.c:6115
 msgid "Leave fullscreen mode"
-msgstr "Quita lo mòde ecran complet"
+msgstr "Quita lo mòde ecran complèt"
 
 #: ../shell/ev-window.c:6117
 msgid "Start Presentation"
@@ -1457,7 +1458,7 @@ msgstr "_Duo (paginas paras a esquèrra)"
 
 #: ../shell/ev-window.c:6254
 msgid "Show two pages at once with even pages on the left"
-msgstr "Fa veire doas paginas a l'encòp amb quitament las paginas d'esquèrra"
+msgstr "Fa veire doas paginas a l'encòp amb las paginas paras a esquèrra"
 
 #: ../shell/ev-window.c:6256
 msgid "Dual (_Odd pages left)"
@@ -1478,7 +1479,7 @@ msgstr "Legir lo document de dreit a esquèrra"
 
 #: ../shell/ev-window.c:6264
 msgid "_Fullscreen"
-msgstr "Ecran _complet"
+msgstr "Ecran _complèt"
 
 #: ../shell/ev-window.c:6266
 msgid "Expand the window to fill the screen"
@@ -1511,7 +1512,7 @@ msgstr "_Anar a"
 
 #: ../shell/ev-window.c:6294
 msgid "Open in New _Window"
-msgstr "Dobrir dins una fenèstra novèla"
+msgstr "Dobrir dins una _fenèstra novèla"
 
 #: ../shell/ev-window.c:6296
 msgid "_Copy Link Address"
@@ -1554,7 +1555,7 @@ msgstr "Seguent"
 #. translators: this is the label for toolbar button
 #: ../shell/ev-window.c:6470
 msgid "Zoom In"
-msgstr "Agrandir lo zoom"
+msgstr "Zoom avant"
 
 #. translators: this is the label for toolbar button
 #: ../shell/ev-window.c:6474
@@ -1580,7 +1581,7 @@ msgstr "Impossible de trobar lo format apropriat per enregistrar l'imatge"
 
 #: ../shell/ev-window.c:6969
 msgid "The image could not be saved."
-msgstr "L'imatge pòt pas èsser enregistrat."
+msgstr "L'imatge a pas pogut pas èsser enregistrat."
 
 #: ../shell/ev-window.c:7002
 msgid "Save Image"
@@ -1592,7 +1593,7 @@ msgstr "Impossible de dobrir la pèça junta"
 
 #: ../shell/ev-window.c:7209
 msgid "The attachment could not be saved."
-msgstr "La pèça junta pòt pas èsser enregistrada."
+msgstr "La pèça junta a pas pogut pas èsser enregistrada."
 
 #: ../shell/ev-window.c:7255
 msgid "Save Attachment"

@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: MATE Desktop Environment\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-04 11:03+0100\n"
-"PO-Revision-Date: 2020-12-09 10:34+0000\n"
+"PO-Revision-Date: 2026-11-28 19:32+0000\n"
 "Last-Translator: Moo <hazap@hotmail.com>\n"
 "Language-Team: Lithuanian (http://www.transifex.com/mate/MATE/language/lt/)\n"
 "MIME-Version: 1.0\n"
@@ -23,22 +23,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "(n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Launchpad-Export-Date: 2026-11-24 11:58+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:47+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 "Language: lt\n"
 
 #: ../backend/comics/comics-document.c:197
 #: ../backend/comics/comics-document.c:268
 msgid "File is corrupted"
-msgstr ""
+msgstr "Failas sugadintas"
 
 #: ../backend/comics/comics-document.c:258
 msgid "Archive is encrypted"
-msgstr ""
+msgstr "Archyvas yra šifruotas"
 
 #: ../backend/comics/comics-document.c:263
 msgid "No supported images in archive"
-msgstr ""
+msgstr "Archyve nėra palaikomų paveikslų"
 
 #: ../backend/comics/comics-document.c:273
 msgid "No files in archive"
@@ -54,10 +54,12 @@ msgid ""
 "libarchive lacks support for this comic book’s compression, please contact "
 "your distributor"
 msgstr ""
+"libarchive trūksta palaikymo, skirto šios komiksų knygos glaudinimui, "
+"susisiekite su platinamojo paketo atstovais"
 
 #: ../backend/comics/comics-document.c:369
 msgid "Can not get local path for archive"
-msgstr ""
+msgstr "Nepavyksta gauti archyvo vietinio kelio"
 
 #: ../backend/djvu/djvu-document.c:171
 msgid "DjVu document has incorrect format"
@@ -672,7 +674,7 @@ msgstr "Ieškoti kito ieškomo užrašo pasikartojimo"
 
 #: ../shell/eggfindbar.c:355
 msgid "Case Sensitive"
-msgstr "S_kirti raidžių dydį"
+msgstr "Skirti raidžių dydį"
 
 #: ../shell/eggfindbar.c:358
 msgid "Toggle case sensitive search"
@@ -872,7 +874,7 @@ msgstr "Pagrindinės"
 
 #: ../shell/ev-preferences-dialog.ui.h:2
 msgid "Maximize window for new documents"
-msgstr ""
+msgstr "Išskleisti langą atveriant naujus dokumentus"
 
 #: ../shell/ev-preferences-dialog.ui.h:4
 msgid "Show history buttons"
@@ -1213,8 +1215,9 @@ msgstr "Xreader"
 #, c-format
 msgid "%d found on this page (%d total)"
 msgid_plural "%d found on this page (%d total)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d atitiktis šiame puslapyje (Iš viso %d)"
+msgstr[1] "%d atitiktys šiame puslapyje (Iš viso %d)"
+msgstr[2] "%d atitikčių šiame puslapyje (Iš viso %d)"
 
 #: ../shell/ev-window.c:5317 ../shell/ev-window.c:5417
 msgid "Not found"
@@ -1251,11 +1254,11 @@ msgstr "Ž_inynas"
 
 #: ../shell/ev-window.c:5971
 msgid "Favorites"
-msgstr ""
+msgstr "Mėgstami"
 
 #: ../shell/ev-window.c:5972
 msgid "Recents"
-msgstr ""
+msgstr "Paskiausiai naudoti"
 
 #. File menu
 #: ../shell/ev-window.c:5974 ../shell/ev-window.c:6440
@@ -1470,11 +1473,11 @@ msgstr "Rodyti du puslapius iš karto, nelyginiai puslapiai kairėje"
 
 #: ../shell/ev-window.c:6260
 msgid "Right to Left"
-msgstr ""
+msgstr "Iš dešinės į kairę"
 
 #: ../shell/ev-window.c:6262
 msgid "Browse the document from right to left"
-msgstr ""
+msgstr "Naršyti dokumentą iš dešinės į kairę"
 
 #: ../shell/ev-window.c:6264
 msgid "_Fullscreen"
