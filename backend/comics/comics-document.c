@@ -39,6 +39,8 @@
 #include "ev-image-size.h"
 
 #define BLOCK_SIZE 10240
+/* Image headers are much shorter; past this, use the pixbuf loader */
+#define MAX_HEADER_SIZE (256 * 1024)
 
 typedef struct _ComicsDocumentClass ComicsDocumentClass;
 
@@ -188,6 +190,8 @@ read_entry_image_size (EvArchive *archive,
 			break;
 		g_byte_array_append (data, buf, read);
 		res = ev_image_size_from_header (data->data, data->len, &width, &height);
+		if (res == EV_IMAGE_SIZE_NEED_MORE && data->len >= MAX_HEADER_SIZE)
+			break;
 	}
 	g_byte_array_free (data, TRUE);
 
