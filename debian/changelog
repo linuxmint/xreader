@@ -1,3 +1,13 @@
+xreader (4.8.1) adrien; urgency=medium
+
+  [ Michał Fox ]
+  * ev-print-operation.c: Reject page ranges outside the document (#734)
+
+  [ Germán Poo-Caamaño ]
+  * dvi: Fix heap overflow when loading PK fonts
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 22 Dec 2026 11:08:14 +0000
+
 xreader (4.8.0) adrien; urgency=medium
 
   [ Germán Poo-Caamaño ]
