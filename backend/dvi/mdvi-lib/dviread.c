@@ -25,6 +25,7 @@
 #include <errno.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <sys/stat.h>
 
 #include "mdvi.h"
 #include "private.h"
@@ -203,8 +204,13 @@ static int get_bytes(DviContext *dvi, size_t n)
 	if(NEEDBYTES(dvi, n)) {
 		size_t	required;
 		int	newlen;
-		
-		if(dvi->buffer.frozen || dvi->in == NULL || feof(dvi->in)) {
+		struct stat st;
+
+		/* the file must hold the bytes before we allocate for them */
+		if(dvi->buffer.frozen || dvi->in == NULL || feof(dvi->in) ||
+		   (fstat(fileno(dvi->in), &st) == 0 && S_ISREG(st.st_mode) &&
+		    (off_t)(n - (dvi->buffer.length - dvi->buffer.pos)) >
+		    st.st_size - ftell(dvi->in))) {
 			/* this is EOF */
 			dviwarn(dvi, _("unexpected EOF\n"));
 			return -1;
@@ -1525,11 +1531,10 @@ int	special(DviContext *dvi, int opcode)
 		dvierr(dvi, _("malformed special length\n"));
 		return -1;
 	}
-	s = mdvi_malloc((size_t)arg + 1);
-	if(dread(dvi, s, arg) == -1) {
-		mdvi_free(s);
+	if(NEEDBYTES(dvi, arg) && get_bytes(dvi, arg) == -1)
 		return -1;
-	}
+	s = mdvi_malloc((size_t)arg + 1);
+	dread(dvi, s, arg);
 	s[arg] = 0;
 	mdvi_do_special(dvi, s);
 	SHOWCMD((dvi, "XXXX", opcode - DVI_XXX1 + 1,
