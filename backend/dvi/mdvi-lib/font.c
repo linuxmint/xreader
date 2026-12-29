@@ -166,6 +166,20 @@ font_reference(
 	DviFontRef *ref;
 	DviFontRef *subfont_ref;
 	
+	/* the limits of DVItype; larger scales overflow the TFM arithmetic */
+	if(scale <= 0 || scale >= (1 << 27)) {
+		mdvi_error("invalid scale %d for font `%s'\n", scale, name);
+		return NULL;
+	}
+	/* the search takes 16 bits, and kpathsea aborts with 0 */
+	hdpi = Max(hdpi, 1);
+	vdpi = Max(vdpi, 1);
+	if(hdpi > 65535 || vdpi > 65535) {
+		mdvi_error("resolution %dx%d of font `%s' is too large\n",
+			   hdpi, vdpi, name);
+		return NULL;
+	}
+
 	/* see if there is a font with the same characteristics */
 	for(font = (DviFont *)fontlist.head; font; font = font->next) {
 		if(strcmp(name, font->fontname) == 0
@@ -509,7 +523,7 @@ DviFontRef *font_find_mapped(DviContext *dvi, Int32 id)
 		if(sign == 0)
 			break;
 		else if(sign < 0)
-			lo = n;
+			lo = n + 1;
 		else
 			hi = n;
 	}

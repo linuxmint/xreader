@@ -203,8 +203,10 @@ static int get_bytes(DviContext *dvi, size_t n)
 	if(NEEDBYTES(dvi, n)) {
 		size_t	required;
 		int	newlen;
-		
-		if(dvi->buffer.frozen || dvi->in == NULL || feof(dvi->in)) {
+
+		/* the file must hold the bytes before we allocate for them */
+		if(dvi->buffer.frozen || dvi->in == NULL || feof(dvi->in) ||
+		   !file_has_bytes(dvi->in, n - (dvi->buffer.length - dvi->buffer.pos))) {
 			/* this is EOF */
 			dviwarn(dvi, _("unexpected EOF\n"));
 			return -1;
@@ -254,7 +256,8 @@ static int get_bytes(DviContext *dvi, size_t n)
 /* only relative forward seeks are supported by this function */
 static int dskip(DviContext *dvi, long offset)
 {
-	ASSERT(offset > 0);
+	if(offset < 0)
+		return -1;
 	
 	if(NEEDBYTES(dvi, offset) && get_bytes(dvi, offset) == -1)
 		return -1;
@@ -807,6 +810,8 @@ DviContext *mdvi_init_context(DviParams *par, DviPageSpec *spec, const char *fil
 	dvi->dvi_page_w = fuget4(p);
 	dvi->stacksize = fuget2(p);
 	dvi->npages = fuget2(p);
+	if(dvi->npages <= 0)
+		goto bad_dvi;
 	DEBUG((DBG_DVI, "%s: from postamble: stack depth %d, %d page%s\n",
 		filename, dvi->stacksize, dvi->npages, dvi->npages > 1 ? "s" : ""));
 	
@@ -992,7 +997,7 @@ static int	mdvi_run_macro(DviContext *dvi, Uchar *macro, size_t len)
 
 	/* execute commands */
 	while((opcode = duget1(dvi)) != DVI_EOP) {
-		if(dvi_commands[opcode](dvi, opcode) < 0)
+		if(opcode < 0 || dvi_commands[opcode](dvi, opcode) < 0)
 			break;
 	}
 	if(opcode != DVI_EOP)
@@ -1102,7 +1107,7 @@ again:
 		
 	/* execute all the commands in the page */
 	while((op = duget1(dvi)) != DVI_EOP) {
-		if(dvi_commands[op](dvi, op) < 0)
+		if(op < 0 || dvi_commands[op](dvi, op) < 0)
 			break;
 	}
 	
@@ -1525,11 +1530,10 @@ int	special(DviContext *dvi, int opcode)
 		dvierr(dvi, _("malformed special length\n"));
 		return -1;
 	}
-	s = mdvi_malloc((size_t)arg + 1);
-	if(dread(dvi, s, arg) == -1) {
-		mdvi_free(s);
+	if(NEEDBYTES(dvi, arg) && get_bytes(dvi, arg) == -1)
 		return -1;
-	}
+	s = mdvi_malloc((size_t)arg + 1);
+	dread(dvi, s, arg);
 	s[arg] = 0;
 	mdvi_do_special(dvi, s);
 	SHOWCMD((dvi, "XXXX", opcode - DVI_XXX1 + 1,
