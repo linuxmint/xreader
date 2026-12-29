@@ -4005,7 +4005,10 @@ ev_view_button_press_event (GtkWidget      *widget,
 			if (event->state & GDK_CONTROL_MASK)
 				return ev_view_synctex_backward_search (view, event->x , event->y);
 
-			if (EV_IS_SELECTION (view->document) && view->selection_info.selections) {
+			field = ev_view_get_form_field_at_location (view, event->x, event->y);
+
+			/* Form fields get the click even when text is selected */
+			if (!field && EV_IS_SELECTION (view->document) && view->selection_info.selections) {
 				if (event->type == GDK_3BUTTON_PRESS) {
 					start_selection_for_event (view, event);
 				} else if (location_in_selected_text (view,
@@ -4019,9 +4022,21 @@ ev_view_button_press_event (GtkWidget      *widget,
 				gtk_widget_queue_draw (widget);
 			} else if ((annot = ev_view_get_annotation_at_location (view, event->x, event->y))) {
 				ev_view_handle_annotation (view, annot, event->x, event->y, event->time);
-			} else if ((field = ev_view_get_form_field_at_location (view, event->x, event->y))) {
-				ev_view_remove_all_form_fields (view);
-				ev_view_handle_form_field (view, field);
+			} else if (field) {
+				/* GDK sends GDK_2BUTTON_PRESS and GDK_3BUTTON_PRESS in addition
+				 * to the normal press, which has already been handled */
+				if (event->type == GDK_BUTTON_PRESS) {
+					if (view->selection_info.selections) {
+						clear_selection (view);
+						gtk_widget_queue_draw (widget);
+					}
+
+					ev_view_remove_all_form_fields (view);
+					ev_view_handle_form_field (view, field);
+				}
+
+				/* Moving the pointer before the release must not select text */
+				view->pressed_button = -1;
 			} else if (!location_in_text (view, event->x + view->scroll_x, event->y + view->scroll_y) &&
 				   (image = ev_view_get_image_at_location (view, event->x, event->y))) {
 				if (view->image_dnd_info.image)
